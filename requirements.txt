@@ -1,0 +1,44 @@
+# =============================================================================
+# Railway Document AI — Pinned Dependencies
+# Target: Python 3.11 | CUDA 12.1 (PyTorch) + CUDA 11.8 (PaddlePaddle)
+# Hardware: 2× RTX 4500 Ada (24 GB each)
+# =============================================================================
+
+# ── PDF Processing ──────────────────────────────────────────────────────────
+PyMuPDF>=1.25.0
+
+# ── OCR ─────────────────────────────────────────────────────────────────────
+# NOTE: paddlepaddle-gpu must be installed separately via setup_env.sh
+#       using the CUDA 11.8 index URL.
+paddleocr>=2.9.0
+
+# ── Layout Detection ───────────────────────────────────────────────────────
+doclayout-yolo>=0.0.4
+
+# ── Image Processing ───────────────────────────────────────────────────────
+opencv-python-headless>=4.10.0
+Pillow>=12.0.0
+numpy>=1.26.0
+scipy>=1.14.0
+
+# ── LLM (Local via Ollama) ─────────────────────────────────────────────────
+ollama>=0.4.0
+
+# ── Data Validation ────────────────────────────────────────────────────────
+pydantic>=2.0.0
+
+# ── API (for later use) ────────────────────────────────────────────────────
+fastapi>=0.115.0
+uvicorn>=0.34.0
+
+# ── Vector Search (CPU – GPU FAISS in Milestone 2) ─────────────────────────
+faiss-cpu>=1.9.0
+
+# ── Database ────────────────────────────────────────────────────────────────
+# sqlite3 is built into Python — no pip package needed
+
+# ── Configuration ──────────────────────────────────────────────────────────
+PyYAML>=6.0
+
+# ── Logging & Progress ─────────────────────────────────────────────────────
+tqdm>=4.66.0

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# Model weights (large binary files)
+models/
+
+# Pipeline output (generated data, not source)
+output/
+
+# Logs
+logs/
+*.log
+
+# Input PDFs (may contain sensitive documents)
+input_pdfs/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets / config overrides
+.env
+secrets.yaml

@@ -1,0 +1,68 @@
+# =============================================================================
+# Railway Document AI — Configuration
+# =============================================================================
+
+project:
+  name: railway_doc_ai
+  version: "0.1.0"
+
+# ── Paths ────────────────────────────────────────────────────────────────────
+paths:
+  input_dir: ./input_pdfs
+  output_dir: ./output
+  log_dir: ./logs
+  model_dir: ./models
+
+# ── OCR (PaddleOCR) ─────────────────────────────────────────────────────────
+# GPU split: Hindi engine → GPU 0,  English engine → GPU 1
+# Both run sequentially per page so there is no memory contention.
+ocr:
+  engine: paddleocr
+  dpi: 300
+  languages:
+    - hi
+    - en
+  dual_pass: true               # Run OCR for each language separately
+  use_gpu: true
+  gpu_id_hi: 0                  # GPU for Hindi recognition
+  gpu_id_en: 1                  # GPU for English recognition
+  use_angle_cls: true
+  det_model_dir: ./models/paddleocr/det
+  rec_model_dir_hi: ./models/paddleocr/rec_hi
+  rec_model_dir_en: ./models/paddleocr/rec_en
+  cls_model_dir: ./models/paddleocr/cls
+
+# ── Layout Detection (DocLayout-YOLO) ───────────────────────────────────────
+# Runs on GPU 1 after English OCR — no conflict (sequential per page)
+layout:
+  engine: doclayout-yolo
+  model_path: ./models/doclayout_yolo/doclayout_yolo_docstructbench_imgsz1024.pt
+  imgsz: 1024
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  gpu_id: 1                     # GPU 1 shared with English OCR (sequential)
+
+# ── Classification (Ollama + Qwen) ──────────────────────────────────────────
+classification:
+  llm_model: qwen2.5vl:latest       # faster, no thinking-mode issue
+  ollama_host: http://localhost:11434
+  temperature: 0.1
+  max_tokens: 256                   # classification output is short
+  chunk_size: 1000
+  chunk_overlap: 150
+  max_retries: 3
+  timeout: 120                      # give the model adequate time
+
+# ── Preprocessing ───────────────────────────────────────────────────────────
+preprocessing:
+  deskew: true
+  denoise: true
+  enhance_contrast: true
+  deskew_max_angle: 5.0          # Only correct skew below this angle
+  denoise_strength: 10           # cv2.fastNlMeansDenoising h parameter
+
+# ── Processing ──────────────────────────────────────────────────────────────
+processing:
+  batch_size: 4
+  max_workers: 2
+  save_intermediates: true       # Save raw OCR / layout JSONs
